@@ -20,7 +20,7 @@ Siehe auch [Stack Overflow](https://stackoverflow.com/questions/38298652/permiss
 * SQLAlchemy uses the package ```psycopg2```. If you try to install it with pip, it wants to be build from source. So just use ```pip install psycopg2-binary```
 
 ### SQLAlchemy: What does "Flush" mean?
-In the SQLAlchemy docs you may read the following statement:
+In the [SQLAlchemy docs](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#adding-and-updating-objects) you may read the following statement:
 ```
 To persist our User object, we add() it to our Session:
 
