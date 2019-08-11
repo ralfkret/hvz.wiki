@@ -19,3 +19,17 @@ Siehe auch [Stack Overflow](https://stackoverflow.com/questions/38298652/permiss
 * Run the PostgreSQL client from a container: ```docker run -it --rm jbergknoff/postgresql-client postgresql://postgres@10.255.0.2:5432/```. Replace the IP address with the one you found out in the previous step. This is not strictly necessary but allows you to take a look at the database without using SQLAlchemy.
 * SQLAlchemy uses the package ```psycopg2```. If you try to install it with pip, it wants to be build from source. So just use ```pip install psycopg2-binary```
 
+### SQLAlchemy: What does "Flush" mean?
+In the SQLAlchemy docs you may read the following statement:
+```
+To persist our User object, we add() it to our Session:
+
+>>> ed_user = User(name='ed', fullname='Ed Jones', nickname='edsnickname')
+>>> session.add(ed_user)
+At this point, we say that the instance is pending; no SQL has yet been issued and the object is not yet represented
+ by a row in the database. The Session will issue the SQL to persist Ed Jones as soon as is needed, using a process
+ known as a flush. If we query the database for Ed Jones, all pending information will first be flushed, and the
+ query is issued immediately thereafter.
+```
+
+But it is important to note, that this *flush* is **not** a commit. The changes are not visible via other connections to the database.
