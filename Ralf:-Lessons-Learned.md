@@ -9,3 +9,5 @@ Die Implementierung des APIs mit Flask lief ohne Probleme unter Windows auf Port
 Offensichtlich gibt es unter Linux sog. privileged ports (1 - 1023). 
 
 Wenn man einen Testserver laufen lassen will, sollte man ihn mit einer höheren Portnummer betreiben.
+
+Siehe auch [Stack Overflow](https://stackoverflow.com/questions/38298652/permissionerror-errno-13-permission-denied-flask-run)
