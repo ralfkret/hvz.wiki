@@ -35,6 +35,14 @@ At this point, we say that the instance is pending; no SQL has yet been issued a
 
 But it is important to note, that this *flush* is **not** a commit. The changes are not visible via other connections to the database.
 
+
+
+## Abandoning SQLAlchemie (for now)
+
+After tinkering with sqla for a while I decided against using it to implement the api. For two tables and maybe two views and especially an api that does not use elaborate object graphs but just deals with single rows for data manipulation, it is just not necessary. 
+
+We are using psycopg2 directly. Maybe we will return to an ORM later in the project.
+
 ## Using Containers Everywhere
 ### The Problem
 In the commit [Abandon SQLAlchemy](https://github.com/ralfkret/hvz/commit/e47977f3b9afa1ba16ea5f66cec1aaa854b039e3) containers are used for functional testing of the api. So the api and the database are running in their own container.
