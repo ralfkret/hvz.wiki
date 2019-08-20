@@ -14,9 +14,10 @@ Siehe auch [Stack Overflow](https://stackoverflow.com/questions/38298652/permiss
 
 ### Use SQLAlchemy in wsl with PostgreSQL in a container
 
-* Run the PostgreSQL server: ```docker run --rm -it postgres``` *This server is accessible to the user ```postgres``` without a password*
-* Get the IP of the server: Use ```docker inspect <container-id> | grep IPAddress```. 
-* Run the PostgreSQL client from a container: ```docker run -it --rm jbergknoff/postgresql-client postgresql://postgres@10.255.0.2:5432/```. Replace the IP address with the one you found out in the previous step. This is not strictly necessary but allows you to take a look at the database without using SQLAlchemy.
+* Run the PostgreSQL server: ```docker run --rm -it -p 5432:5432 postgres``` *This server is accessible to the user ```postgres``` without a password*.
+
+* Run the PostgreSQL client from a command line inside the container: ```docker exec -it -u postgress <container-id> bash``` This is not strictly necessary but allows you to take a look at the database without using SQLAlchemy.
+
 * SQLAlchemy uses the package ```psycopg2```. If you try to install it with pip, it wants to be build from source. So just use ```pip install psycopg2-binary```
 
 ### SQLAlchemy: What does "Flush" mean?
